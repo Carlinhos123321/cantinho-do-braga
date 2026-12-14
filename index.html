@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cantinho do Braga — lanches e pratos feitos com sabor, qualidade e aquele capricho de casa.">
+    <link rel="icon" type="image/png" href="assets/logo-cantinho-do-braga.png">
+    <title>Cantinho do Braga | Lanches e Comidas</title>
+    <style>
+        :root {
+            --yellow: #ffd400;
+            --yellow-dark: #d9b300;
+            --black: #111111;
+            --black-soft: #1c1c1c;
+            --gray: #a9a9a9;
+            --white: #ffffff;
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        .topbar {
+            padding: 10px 0;
+            background: var(--yellow);
+            color: var(--black);
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+
+        .topbar .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(17, 17, 17, 0.96);
+            border-bottom: 1px solid #303030;
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar .container {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 1.22rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .logo img {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--black);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            color: #d7d7d7;
+            font-weight: 800;
+        }
+
+        .nav-links a:hover {
+            color: var(--yellow);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+            padding: 12px 24px;
+            border: 2px solid var(--yellow);
+            border-radius: 999px;
+            background: var(--yellow);
+            color: var(--black);
+            font-weight: 900;
+            transition: 0.2s ease;
+        }
+
+        .button:hover {
+            background: var(--yellow-dark);
+            border-color: var(--yellow-dark);
+            transform: translateY(-2px);
+        }
+
+        .button-outline {
+            background: transparent;
+            color: var(--yellow);
+        }
+
+        .button-outline:hover {
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        .hero {
+            min-height: 720px;
+            display: grid;
+            align-items: center;
+            padding: 82px 0;
+            background:
+                linear-gradient(90deg, rgba(17,17,17,0.98) 0%, rgba(17,17,17,0.82) 52%, rgba(17,17,17,0.22) 100%),
+                url("assets/pexels-natan-machado-fotografia-gastronomica-162809799-11264609.jpg") center / cover;
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 15px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: var(--yellow);
+            color: var(--black);
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 720px;
+            font-size: clamp(3.2rem, 8vw, 6.8rem);
+            line-height: 0.94;
+            letter-spacing: -0.065em;
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            color: var(--yellow);
+        }
+
+        .hero-copy {
+            max-width: 620px;
+            margin: 26px 0 32px;
+            color: #dadada;
+            font-size: 1.15rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .section {
+            padding: 92px 0;
+        }
+
+        .section-dark {
+            background: var(--black-soft);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 42px;
+        }
+
+        .section-heading h2 {
+            max-width: 760px;
+            font-size: clamp(2.2rem, 5vw, 4.1rem);
+            line-height: 1;
+            letter-spacing: -0.045em;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 span {
+            color: var(--yellow);
+        }
+
+        .section-heading p {
+            max-width: 400px;
+            color: var(--gray);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .menu-card {
+            overflow: hidden;
+            border: 1px solid #333;
+            border-radius: var(--radius);
+            background: #171717;
+            transition: 0.25s ease;
+        }
+
+        .menu-card:hover {
+            border-color: var(--yellow);
+            transform: translateY(-7px);
+        }
+
+        .menu-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .menu-card-content {
+            padding: 22px;
+        }
+
+        .menu-card h3 {
+            font-size: 1.3rem;
+            text-transform: uppercase;
+        }
+
+        .menu-card p {
+            min-height: 50px;
+            margin-top: 7px;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--yellow);
+            color: var(--black);
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .food-banner {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: stretch;
+            min-height: 480px;
+            margin-bottom: 55px;
+            border: 2px solid var(--yellow);
+            border-radius: 30px;
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        .food-banner-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: clamp(35px, 6vw, 70px);
+        }
+
+        .food-banner-copy small {
+            font-size: 0.8rem;
+            font-weight: 900;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .food-banner-copy h2 {
+            margin: 12px 0 18px;
+            font-size: clamp(2.5rem, 6vw, 5.2rem);
+            line-height: 0.96;
+            letter-spacing: -0.055em;
+            text-transform: uppercase;
+        }
+
+        .food-banner-copy p {
+            max-width: 520px;
+            font-size: 1.08rem;
+        }
+
+        .food-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .food-card {
+            display: grid;
+            grid-template-columns: 44% 56%;
+            overflow: hidden;
+            min-height: 260px;
+            border: 1px solid #343434;
+            border-radius: var(--radius);
+            background: #171717;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .food-card-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 26px;
+        }
+
+        .food-card h3 {
+            font-size: 1.35rem;
+            text-transform: uppercase;
+        }
+
+        .food-card p {
+            margin-top: 8px;
+            color: var(--gray);
+        }
+
+        .porcoes {
+            padding: 80px 0;
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        .porcoes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .porcoes-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .porcoes-images img {
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            border: 5px solid var(--black);
+        }
+
+        .porcoes h2 {
+            font-size: clamp(2.4rem, 5vw, 4.6rem);
+            line-height: 0.98;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+        }
+
+        .porcoes p {
+            margin: 18px 0 28px;
+            font-size: 1.08rem;
+        }
+
+        .porcoes .button {
+            background: var(--black);
+            border-color: var(--black);
+            color: var(--yellow);
+        }
+
+        .cta {
+            padding: 90px 0;
+            text-align: center;
+            background:
+                radial-gradient(circle at center, #2e2e2e 0%, var(--black) 65%);
+        }
+
+        .cta h2 {
+            font-size: clamp(2.7rem, 7vw, 6rem);
+            line-height: 0.95;
+            letter-spacing: -0.055em;
+            text-transform: uppercase;
+        }
+
+        .cta h2 span {
+            color: var(--yellow);
+        }
+
+        .cta p {
+            max-width: 620px;
+            margin: 20px auto 28px;
+            color: var(--gray);
+        }
+
+        footer {
+            padding: 30px 0;
+            border-top: 1px solid #303030;
+            color: #9e9e9e;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        footer strong {
+            color: var(--yellow);
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                min-height: 650px;
+                background-position: 60% center;
+            }
+
+            .section-heading {
+                display: block;
+            }
+
+            .section-heading p {
+                margin-top: 16px;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .food-banner {
+                grid-template-columns: 1fr;
+            }
+
+            .food-banner img {
+                max-height: 430px;
+            }
+
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .porcoes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .container {
+                width: min(100% - 28px, 1180px);
+            }
+
+            .topbar {
+                display: none;
+            }
+
+            .navbar .container {
+                min-height: 68px;
+            }
+
+            .logo {
+                font-size: 1rem;
+            }
+
+            .logo img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .navbar .button {
+                min-height: 42px;
+                padding: 8px 14px;
+                font-size: 0.83rem;
+            }
+
+            .hero {
+                min-height: 620px;
+                padding: 55px 0;
+                background:
+                    linear-gradient(0deg, rgba(17,17,17,0.98) 0%, rgba(17,17,17,0.65) 70%, rgba(17,17,17,0.35) 100%),
+                    url("assets/pexels-natan-machado-fotografia-gastronomica-162809799-11264609.jpg") 58% center / cover;
+            }
+
+            h1 {
+                font-size: clamp(3.1rem, 15vw, 4.6rem);
+            }
+
+            .hero-actions,
+            .hero-actions .button {
+                width: 100%;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .food-card {
+                grid-template-columns: 1fr;
+            }
+
+            .food-card img {
+                aspect-ratio: 16 / 10;
+            }
+
+            .porcoes {
+                padding: 65px 0;
+            }
+
+            footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="container">
+            <span>Entrega rápida na região</span>
+            <span>Segunda a sábado • 8h às 20h</span>
+        </div>
+    </div>
+
+    <nav class="navbar" aria-label="Navegação principal">
+        <div class="container">
+            <a href="#" class="logo" aria-label="Cantinho do Braga - início">
+                <img src="assets/logo-cantinho-do-braga.png" alt="Logo Cantinho do Braga">
+                <span>Cantinho do Braga</span>
+            </a>
+            <div class="nav-links">
+                <a href="#lanches">Lanches</a>
+                <a href="#comidas">Comidas</a>
+                <a href="#porcoes">Porções</a>
+            </div>
+            <a class="button" href="#contato">Pedir agora</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="eyebrow">Sabor de verdade</span>
+                    <h1>Fome?<br><span>Resolve aqui.</span></h1>
+                    <p class="hero-copy">
+                        Lanches caprichados, refeições completas e porções frescas.
+                        Tudo preparado com sabor, qualidade e aquele toque de comida caseira.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button" href="#lanches">Ver lanches</a>
+                        <a class="button button-outline" href="#comidas">Ver comidas</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="lanches">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Os melhores <span>lanches</span></h2>
+                    <p>Fartos, saborosos e preparados para matar aquela fome de verdade.</p>
+                </div>
+
+                <div class="menu-grid">
+                    <article class="menu-card">
+                        <img src="assets/pexels-moises-ribeiro-121009898-11462923.jpg" alt="Hambúrguer artesanal com queijo">
+                        <div class="menu-card-content">
+                            <span class="tag">Mais pedido</span>
+                            <h3>Hambúrguer especial</h3>
+                            <p>Carne suculenta, queijo derretido e ingredientes frescos.</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <img src="assets/pexels-layanne-aguiar-500650789-24387027.jpg" alt="Hambúrguer completo">
+                        <div class="menu-card-content">
+                            <span class="tag">Especial da casa</span>
+                            <h3>Braga Monster</h3>
+                            <p>Um lanche completo, generoso e cheio de sabor.</p>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <img src="assets/pexels-natan-machado-fotografia-gastronomica-162809799-11264609.jpg" alt="Hambúrguer duplo">
+                        <div class="menu-card-content">
+                            <span class="tag">Duplo sabor</span>
+                            <h3>Duplo queijo</h3>
+                            <p>Camadas de carne, queijo e molho para uma experiência irresistível.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark" id="comidas">
+            <div class="container">
+                <div class="food-banner">
+                    <div class="food-banner-copy">
+                        <small>Almoço completo</small>
+                        <h2>Comida de verdade no seu prato.</h2>
+                        <p>Refeições caprichadas, com porções generosas e aquele sabor que acolhe.</p>
+                    </div>
+                    <img src="assets/pexels-janaina-garbugio-1215048-7265077.jpg" alt="Prato completo de comida caseira">
+                </div>
+
+                <div class="section-heading">
+                    <h2>Pratos para <span>comer bem</span></h2>
+                    <p>Opções completas para o almoço, jantar ou aquele momento em que só comida boa resolve.</p>
+                </div>
+
+                <div class="food-grid">
+                    <article class="food-card">
+                        <img src="assets/pexels-aleson-padilha-945919991-33323284.jpg" alt="Prato completo com arroz e acompanhamentos">
+                        <div class="food-card-content">
+                            <span class="tag">Prato completo</span>
+                            <h3>Refeição da casa</h3>
+                            <p>Arroz, acompanhamentos e sabor de comida feita com carinho.</p>
+                        </div>
+                    </article>
+
+                    <article class="food-card">
+                        <img src="assets/pexels-nano-erdozain-120534369-29414985.jpg" alt="Prato com carne e arroz">
+                        <div class="food-card-content">
+                            <span class="tag">Sabor intenso</span>
+                            <h3>Carne ao molho</h3>
+                            <p>Carne macia, molho especial e arroz soltinho.</p>
+                        </div>
+                    </article>
+
+                    <article class="food-card">
+                        <img src="assets/pexels-nano-erdozain-120534369-29414982.jpg" alt="Prato de carne com arroz">
+                        <div class="food-card-content">
+                            <span class="tag">Tradicional</span>
+                            <h3>Carne e arroz</h3>
+                            <p>Uma combinação clássica, feita para satisfazer.</p>
+                        </div>
+                    </article>
+
+                    <article class="food-card">
+                        <img src="assets/pexels-lucasandrade-19781599.jpg" alt="Prato de arroz com feijão e carne">
+                        <div class="food-card-content">
+                            <span class="tag">Caseiro</span>
+                            <h3>Arroz, feijão e carne</h3>
+                            <p>O clássico brasileiro, preparado com ingredientes frescos.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="porcoes" id="porcoes">
+            <div class="container porcoes-grid">
+                <div class="porcoes-images">
+                    <img src="assets/pexels-olecramos-6697498.jpg" alt="Porção de salgados crocantes">
+                    <img src="assets/pexels-olecramos-6697492.jpg" alt="Porção de salgados variados">
+                </div>
+                <div>
+                    <span class="eyebrow">Pra dividir ou não</span>
+                    <h2>Porções crocantes e saborosas.</h2>
+                    <p>Perfeitas para acompanhar seu lanche, reunir a galera ou matar a vontade de um salgado fresquinho.</p>
+                    <a class="button" href="#contato">Quero pedir</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta" id="contato">
+            <div class="container">
+                <h2>Bateu a fome?<br><span>Chama o Braga!</span></h2>
+                <p>Faça seu pedido pelo WhatsApp e receba sabor, qualidade e atendimento caprichado.</p>
+                <a class="button" href="https://wa.me/553299590962" target="_blank" rel="noopener noreferrer">
+                    Pedir pelo WhatsApp
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <strong>Cantinho do Braga</strong>
+            <span>Comida boa, feita com carinho.</span>
+            <span>&copy; 2026 Todos os direitos reservados.</span>
+        </div>
+    </footer>
+</body>
+</html>
